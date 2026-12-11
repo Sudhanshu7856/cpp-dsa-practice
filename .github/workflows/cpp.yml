@@ -1,0 +1,14 @@
+name: C++ checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with warnings
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic practice.cpp -o practice
+      - name: Run edge-case checks
+        run: ./practice
